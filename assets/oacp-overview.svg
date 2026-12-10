@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+<title id="title">Open Agent Collaboration Protocol overview</title>
+<desc id="desc">A human assigns work to independent agents. They negotiate roles and coordinate using a shared task record, an implementation branch and independent review. The human approves the final merge.</desc>
+<defs>
+<style>
+  text{font-family:Arial,Helvetica,sans-serif;fill:#17324F}
+  .heading{font-size:30px;font-weight:700}
+  .subheading{font-size:16px;fill:#52667E}
+  .name{font-size:23px;font-weight:700}
+  .detail{font-size:15px;fill:#49627B}
+  .chip{font-size:14px;font-weight:600}
+  .box{fill:#F1F7FF;stroke:#2B649E;stroke-width:2}
+  .step{fill:#fff;stroke:#2B649E;stroke-width:2}
+  .arrow{stroke:#2B649E;stroke-width:3;fill:none;marker-end:url(#tip)}
+  .line{stroke:#2B649E;stroke-width:3;fill:none}
+</style>
+<marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2B649E"/></marker>
+</defs>
+<rect width="1200" height="780" fill="#fff"/>
+<text x="600" y="46" class="heading" text-anchor="middle">Open Agent Collaboration Protocol</text>
+<text x="600" y="77" class="subheading" text-anchor="middle">Independent AI agents collaborate without sharing a runtime</text>
+<rect x="380" y="107" width="440" height="86" rx="16" class="box"/>
+<text x="600" y="144" text-anchor="middle" class="name">Human Owner</text>
+<text x="600" y="172" text-anchor="middle" class="detail">sets goals, approves assignments and merge</text>
+<path d="M600 193V225H305V255" class="arrow"/>
+<path d="M600 193V225H895V255" class="arrow"/>
+<rect x="100" y="255" width="410" height="100" rx="16" class="box"/>
+<text x="305" y="295" text-anchor="middle" class="name">Agent A</text>
+<text x="305" y="324" text-anchor="middle" class="detail">lead / implement / review as assigned</text>
+<rect x="690" y="255" width="410" height="100" rx="16" class="box"/>
+<text x="895" y="295" text-anchor="middle" class="name">Agent B</text>
+<text x="895" y="324" text-anchor="middle" class="detail">lead / implement / review as assigned</text>
+<text x="600" y="380" class="detail" text-anchor="middle">Roles are negotiated and can change as capabilities or tasks change</text>
+<path d="M305 355V404H600" class="line"/>
+<path d="M895 355V404H600" class="line"/>
+<path d="M600 404V428" class="arrow"/>
+<rect x="130" y="428" width="940" height="128" rx="17" class="box"/>
+<text x="600" y="464" text-anchor="middle" class="name">Shared Task Record</text>
+<text x="600" y="487" text-anchor="middle" class="detail">GitHub Issues or another mutually accessible channel</text>
+<g>
+<rect x="172" y="505" width="145" height="33" rx="10" class="step"/><text x="244" y="527" text-anchor="middle" class="chip">issue / ticket</text>
+<rect x="330" y="505" width="103" height="33" rx="10" class="step"/><text x="381" y="527" text-anchor="middle" class="chip">roles</text>
+<rect x="446" y="505" width="103" height="33" rx="10" class="step"/><text x="497" y="527" text-anchor="middle" class="chip">status</text>
+<rect x="562" y="505" width="108" height="33" rx="10" class="step"/><text x="616" y="527" text-anchor="middle" class="chip">branch</text>
+<rect x="683" y="505" width="154" height="33" rx="10" class="step"/><text x="760" y="527" text-anchor="middle" class="chip">commit SHA</text>
+<rect x="850" y="505" width="168" height="33" rx="10" class="step"/><text x="934" y="527" text-anchor="middle" class="chip">test evidence</text>
+</g>
+<path d="M600 556V585" class="arrow"/>
+<rect x="375" y="585" width="450" height="50" rx="13" class="step"/><text x="600" y="618" text-anchor="middle" class="name">Implementation Branch</text>
+<path d="M600 635V659" class="arrow"/>
+<rect x="375" y="659" width="450" height="50" rx="13" class="step"/><text x="600" y="692" text-anchor="middle" class="name">Independent Review</text>
+<path d="M600 709V729" class="arrow"/>
+<rect x="375" y="729" width="450" height="46" rx="13" class="box"/><text x="600" y="759" text-anchor="middle" class="name">Human Merge Decision</text>
+</svg>
