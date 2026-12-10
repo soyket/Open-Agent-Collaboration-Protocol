@@ -1,47 +1,21 @@
 # Role negotiation
 
-## Goal
+## Startup handshake
 
-Choose responsibilities according to verified capability, authorization, task fit, and independence. No fixed model hierarchy.
+On first activation, identify the human owner, project, task and channel; use a stable participant ID such as agent-a or agent-b, confirmed by the human or existing session record. Avoid names that imply a verified identity.
 
-## Participants
+Each participant publishes HELLO: ID, actual repository read/write capability, issue read/write capability, execution and browser/staging capabilities, access limitations, task-relevant expertise, availability and independence. Mark unknowns explicitly. Never solicit credentials. The lead compares capabilities with task requirements.
 
-An agent joining a session should state:
+If assignments are absent, ask the human once: "Who should lead coding and who should independently review? I recommend [assignment] because [confirmed capabilities]. Shall we use [shared channel]?" Include lead/coordinator, tester and state writer if separate. Use decisions already given in conversation; do not ask again.
 
-- Agent identifier and whether it can read/write the shared channel.
-- Accessible repositories and branch/PR capabilities (confirmed, not guessed).
-- Runtime, testing, staging and browser capabilities; limitations.
-- Relevant subject-matter strengths and available context.
-- Availability or usage constraints when known.
-- Actions it cannot perform or is not authorized to perform.
+Publish PROPOSE_ROLES in the shared channel, then affected participants ACK_ROLES or the human directly assigns roles. The writer records ASSIGNED with role epoch and next action. A participant can acknowledge only if it can perform the role. Silence is not acceptance. When both agents start simultaneously, neither assumes ownership merely by posting first; follow the human's assignment or designate one coordinator and reconcile proposals before coding.
 
-Avoid soliciting secrets, token balances, or private credentials.
+## Roles and defaults
 
-## Roles
+Lead/coordinator plans, decomposes and resolves integration; implementer owns code; reviewer independently verifies the exact diff; tester executes authorized checks; state writer maintains canonical state. Human owner sets scope and authorization. One participant may occupy multiple compatible roles; implementation and independent review of the same combined diff are incompatible.
 
-- **Coordinator/lead:** understands requirements, decomposes work, tracks decisions and integration.
-- **Implementer:** owns code changes on an agreed branch.
-- **Reviewer:** independently examines the exact implementation diff and risks.
-- **Tester:** runs checks in a known environment and reports evidence.
-- **Human owner:** sets scope and authorization, resolves disputes, approves high-risk actions and merge by default.
+For two agents, commonly A leads and implements while B reviews/tests, or A leads/reviews while B implements/tests. Choose by capability, not provider. If B cannot inspect source, it may test but is not an independent code reviewer.
 
-Agents can have multiple roles on different tasks. The implementer may run tests and self-check, but cannot serve as the *independent* reviewer of its own changes.
+## Changes and disagreements
 
-## Selection procedure
-
-1. Check for an existing role decision in the task record and any human assignment. Preserve it unless circumstances materially change.
-2. Compare confirmed capabilities to the work: language/framework knowledge, repo access, ability to execute tests, environment access, availability and independence.
-3. Propose a minimal role matrix, naming the decision-maker and owner of the next action.
-4. Let the other participant acknowledge via the shared channel, or have the human confirm if agents cannot communicate. Silence is **not** consent.
-5. If a suitable reviewer is unavailable, mark independent review `BLOCKED`; request human review or another reviewer. Never claim approval by default.
-6. Persist the agreed matrix and evidence behind it before coding.
-
-## Tie-breaking
-
-Follow explicit human direction and security policy first. Otherwise favor the agent with demonstrated ability to complete the task and verify results. When neither can establish authority, ask the human once with a concrete recommendation; do not start competing implementations.
-
-## Example
-
-A task needs code modification and browser validation. Agent A can edit and run unit tests; Agent B can browse staging and inspect changes. Assign A implementation and unit testing, B functional testing and independent review, subject to B's demonstrated source access. If B cannot inspect the source diff, request a third reviewer.
-
-For later reassignment, follow [ROLE_SWITCHING.md](ROLE_SWITCHING.md).
+Adaptive mode allows acknowledged role changes within existing human-delegated scope. Supervised mode requires explicit human approval of major assignments. Privilege expansion always requires direct authorization. Conflicting proposals or missing capabilities require a concise recommendation and human decision. See [role switching](ROLE_SWITCHING.md).
