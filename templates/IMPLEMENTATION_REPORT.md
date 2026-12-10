@@ -1,5 +1,6 @@
 # Implementation report
 
+- Session ID / message ID / expected state revision / role epoch:
 - Task ID:
 - Implementer:
 - Branch:
