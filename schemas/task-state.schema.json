@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OACP 0.2 task state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "session_id",
+    "task_id",
+    "human_owner",
+    "state_writer",
+    "participants",
+    "state_revision",
+    "role_epoch",
+    "governance",
+    "profile",
+    "status",
+    "roles",
+    "permissions",
+    "base_sha",
+    "head_sha",
+    "branch",
+    "next_action",
+    "review",
+    "accepted_messages",
+    "pending_handover",
+    "objective",
+    "blocked_reason",
+    "resume_status"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "OACP/0.2"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "human_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state_writer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "participants": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "state_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "role_epoch": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "governance": {
+      "enum": [
+        "adaptive",
+        "supervised"
+      ]
+    },
+    "profile": {
+      "enum": [
+        "minimal",
+        "standard",
+        "high-risk",
+        "review-only",
+        "parallel"
+      ]
+    },
+    "status": {
+      "enum": [
+        "NEW",
+        "ROLES_PROPOSED",
+        "ASSIGNED",
+        "PLANNING",
+        "IMPLEMENTING",
+        "READY_FOR_REVIEW",
+        "CHANGES_REQUIRED",
+        "REVIEW_PASSED",
+        "HUMAN_DECISION",
+        "CLOSED",
+        "BLOCKED"
+      ]
+    },
+    "roles": {
+      "type": "object",
+      "required": [
+        "lead",
+        "implementer",
+        "reviewer",
+        "tester"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lead": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "implementer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tester": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "direct_default_branch_push",
+        "agent_merge",
+        "production_deploy",
+        "delegated_scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "direct_default_branch_push": {
+          "type": "boolean"
+        },
+        "agent_merge": {
+          "type": "boolean"
+        },
+        "production_deploy": {
+          "type": "boolean"
+        },
+        "delegated_scope": {
+          "type": "string"
+        }
+      }
+    },
+    "base_sha": {
+      "$ref": "#/$defs/nullableSha"
+    },
+    "head_sha": {
+      "$ref": "#/$defs/nullableSha"
+    },
+    "branch": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "next_action": {
+      "type": "object",
+      "required": [
+        "owner",
+        "action"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "review": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "reviewer",
+            "base_sha",
+            "head_sha",
+            "scope",
+            "verdict"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "reviewer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "base_sha": {
+              "$ref": "#/$defs/sha"
+            },
+            "head_sha": {
+              "$ref": "#/$defs/sha"
+            },
+            "scope": {
+              "enum": [
+                "full",
+                "delta"
+              ]
+            },
+            "verdict": {
+              "enum": [
+                "REVIEW_PASSED",
+                "CHANGES_REQUIRED",
+                "BLOCKED"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "accepted_messages": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "pending_handover": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "message_id",
+            "recipient",
+            "acknowledged"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "message_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "recipient": {
+              "type": "string",
+              "minLength": 1
+            },
+            "acknowledged": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "blocked_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resume_status": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "enum": [
+            "NEW",
+            "ROLES_PROPOSED",
+            "ASSIGNED",
+            "PLANNING",
+            "IMPLEMENTING",
+            "READY_FOR_REVIEW",
+            "CHANGES_REQUIRED",
+            "REVIEW_PASSED",
+            "HUMAN_DECISION"
+          ]
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "nullableSha": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/sha"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "BLOCKED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "blocked_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resume_status": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "blocked_reason": {
+            "type": "null"
+          },
+          "resume_status": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "READY_FOR_REVIEW",
+              "REVIEW_PASSED",
+              "CHANGES_REQUIRED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "base_sha": {
+            "$ref": "#/$defs/sha"
+          },
+          "head_sha": {
+            "$ref": "#/$defs/sha"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "REVIEW_PASSED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "const": "full"
+              },
+              "verdict": {
+                "const": "REVIEW_PASSED"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

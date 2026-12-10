@@ -1,40 +1,30 @@
-# OACP session record
+# OACP session
 
-- Task ID / link:
-- Project repository:
-- Objective and acceptance criteria:
-- Human owner:
-- Shared channel / can each agent read and write?:
-- Base branch / pinned SHA:
+- Protocol version / session ID / task URL:
+- Target project / human owner:
+- Objective / acceptance criteria:
+- Governance: adaptive or supervised
+- Profile: minimal, standard, high-risk, review-only or parallel
+- Shared channel / canonical state location:
+- State writer:
+- Base branch / exact SHA:
+- State revision / role epoch:
 - Status:
 
-## Confirmed participants
-
-| Agent ID | Confirmed tools and access | Limitations | Available for |
+| Participant ID | Confirmed read/write, code/test access | Limitations | Role acknowledgement |
 | --- | --- | --- | --- |
-| agent-a | | | |
-| agent-b | | | |
+| | | | |
+| | | | |
 
-## Proposed and agreed roles
+| Role | Owner | Basis |
+| --- | --- | --- |
+| Lead | | |
+| Implementer / branch owner | | |
+| Independent reviewer | | |
+| Tester | | |
+| State writer | | |
 
-| Role | Owner | Basis for assignment | Acknowledged? |
-| --- | --- | --- | --- |
-| Lead | | | |
-| Implementation | | | |
-| Independent review | | | |
-| Testing | | | |
-
-## Boundaries
-
-- Branch owner:
-- Direct default branch push allowed? No unless explicitly authorized.
-- Agent merge allowed? No unless explicitly authorized.
-- Production/staging permissions:
-- Escalation owner:
-
-## Next action
-
-- Owner:
-- Action:
-- Dependencies / blockers:
-- Last update:
+- Delegated actions / disallowed actions:
+- Human-only decisions / escalation owner:
+- Next owner/action:
+- Last accepted message / pending handover ID:

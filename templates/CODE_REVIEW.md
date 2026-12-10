@@ -1,22 +1,18 @@
 # Independent review
 
-- Task ID:
+- Session/task / message ID / expected revision / role epoch:
 - Reviewer:
-- Base SHA:
-- Reviewed implementation SHA:
-- Independence statement (did reviewer contribute substantive code to this revision?):
-- Diff and surrounding code inspected:
-- Independently executed tests (or NOT RUN with reason):
+- Base SHA / reviewed head SHA:
+- Scope: full combined diff or delta only
+- Independence: list own substantive contributions; state if independent full review is possible
+- Diff and surrounding code examined:
+- Independently executed tests / environment / status:
 - Implementer-reported evidence assessed:
+- Required checks not run or blocked:
 
-## Findings
-
-| ID | Severity | Path / line or behavior | Evidence | Required change / acceptance |
+| Finding ID | Severity | Path/behavior | Evidence | Required correction |
 | --- | --- | --- | --- | --- |
 
-## Verdict
-
-- CHANGES_REQUIRED / REVIEW_PASSED / BLOCKED:
-- Remaining risks:
-- Next action and owner:
-- Human approval still required for merge:
+- Verdict: CHANGES_REQUIRED, REVIEW_PASSED or BLOCKED (full-diff verdict only; delta review is not full approval)
+- Residual risks / next owner and action:
+- Human merge decision required:
