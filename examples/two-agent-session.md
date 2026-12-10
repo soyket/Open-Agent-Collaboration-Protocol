@@ -8,11 +8,11 @@ This is a hypothetical transcript, not an executed integration test. All IDs, re
 
 **B:** HELLO: confirmed source and issue read/write and integration-test environment. ACK_ROLES: accepts reviewer/tester.
 
-**A:** Records ASSIGNED (revision 2, epoch 1), plans a deduplication fix and acceptance checks. Records IMPLEMENTING (revision 3). Creates task branch, commits fix and reports actual local test results in HANDOVER agent-a-003. Records READY_FOR_REVIEW (revision 4). See [sample state](task-state.json); SHA values are synthetic.
+**A:** Starts at NEW (revision 1, epoch 1), records ROLES_PROPOSED (revision 2) and ASSIGNED (revision 3), then PLANNING (revision 4) and IMPLEMENTING (revision 5). Creates task branch, commits fix and reports local test results in HANDOVER agent-a-005. Records READY_FOR_REVIEW (revision 6). See [sample state](task-state.json); SHA values are synthetic.
 
 **Human to B:** Resume OACP task issue 123 as agent-b.
 
-**B:** Reads current state and branch, ACK_HANDOVER referencing agent-a-003. Inspects the exact diff and independently runs integration tests. Posts REVIEW with base/head, full scope, findings and verdict. A records receipt and outcome without approving its own code.
+**B:** Reads current state and branch, ACK_HANDOVER referencing agent-a-005. Inspects the exact diff and independently runs integration tests. Posts REVIEW with base/head, full scope, findings and verdict. A records receipt and outcome without approving its own code.
 
 If findings require changes, A corrects them and publishes a new head; B rechecks it. If the review passes, A records HUMAN_DECISION and reports risks. The human chooses whether to merge, and closure records the actual result.
 
