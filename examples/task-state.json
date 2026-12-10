@@ -8,7 +8,7 @@
     "agent-a",
     "agent-b"
   ],
-  "state_revision": 4,
+  "state_revision": 6,
   "role_epoch": 1,
   "governance": "adaptive",
   "profile": "standard",
@@ -35,13 +35,18 @@
   "review": null,
   "accepted_messages": [
     "agent-a-001",
-    "agent-b-001",
     "agent-a-002",
-    "agent-a-003"
+    "agent-b-001",
+    "agent-a-003",
+    "agent-a-004",
+    "agent-a-005"
   ],
   "pending_handover": {
-    "message_id": "agent-a-003",
+    "message_id": "agent-a-005",
     "recipient": "agent-b",
     "acknowledged": false
-  }
+  },
+  "objective": "Fix duplicate API responses",
+  "blocked_reason": null,
+  "resume_status": null
 }
