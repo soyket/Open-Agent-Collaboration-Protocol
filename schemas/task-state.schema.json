@@ -23,7 +23,10 @@
     "next_action",
     "review",
     "accepted_messages",
-    "pending_handover"
+    "pending_handover",
+    "objective",
+    "blocked_reason",
+    "resume_status"
   ],
   "properties": {
     "protocol": {
@@ -263,6 +266,36 @@
           }
         }
       ]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "blocked_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resume_status": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "enum": [
+            "NEW",
+            "ROLES_PROPOSED",
+            "ASSIGNED",
+            "PLANNING",
+            "IMPLEMENTING",
+            "READY_FOR_REVIEW",
+            "CHANGES_REQUIRED",
+            "REVIEW_PASSED",
+            "HUMAN_DECISION"
+          ]
+        }
+      ]
     }
   },
   "$defs": {
@@ -280,5 +313,84 @@
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "BLOCKED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "blocked_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resume_status": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "blocked_reason": {
+            "type": "null"
+          },
+          "resume_status": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "READY_FOR_REVIEW",
+              "REVIEW_PASSED",
+              "CHANGES_REQUIRED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "base_sha": {
+            "$ref": "#/$defs/sha"
+          },
+          "head_sha": {
+            "$ref": "#/$defs/sha"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "REVIEW_PASSED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "const": "full"
+              },
+              "verdict": {
+                "const": "REVIEW_PASSED"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
