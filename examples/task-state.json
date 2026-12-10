@@ -1,0 +1,47 @@
+{
+  "protocol": "OACP/0.2",
+  "session_id": "example-session-01",
+  "task_id": "https://github.com/example/project/issues/123",
+  "human_owner": "human",
+  "state_writer": "agent-a",
+  "participants": [
+    "agent-a",
+    "agent-b"
+  ],
+  "state_revision": 4,
+  "role_epoch": 1,
+  "governance": "adaptive",
+  "profile": "standard",
+  "status": "READY_FOR_REVIEW",
+  "roles": {
+    "lead": "agent-a",
+    "implementer": "agent-a",
+    "reviewer": "agent-b",
+    "tester": "agent-b"
+  },
+  "permissions": {
+    "direct_default_branch_push": false,
+    "agent_merge": false,
+    "production_deploy": false,
+    "delegated_scope": "Fix duplicate API responses on the task branch; run local tests."
+  },
+  "base_sha": "1111111111111111111111111111111111111111",
+  "head_sha": "2222222222222222222222222222222222222222",
+  "branch": "fix/issue-123",
+  "next_action": {
+    "owner": "agent-b",
+    "action": "Acknowledge handover and independently review exact diff."
+  },
+  "review": null,
+  "accepted_messages": [
+    "agent-a-001",
+    "agent-b-001",
+    "agent-a-002",
+    "agent-a-003"
+  ],
+  "pending_handover": {
+    "message_id": "agent-a-003",
+    "recipient": "agent-b",
+    "acknowledged": false
+  }
+}
