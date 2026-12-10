@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+<title id="title">Open Agent Collaboration Protocol 0.2 — collaboration overview</title>
+<desc id="desc">The human defines scope and permissions. Independent agents confirm capabilities, negotiate roles and acknowledge assignments. They coordinate through a versioned shared task record maintained by a designated writer. The implementer hands over an exact commit and test evidence to an independent reviewer. Findings return to implementation; a current independent approval leads to the human merge decision. Agents resume or transfer ownership by reading the latest state and acknowledging handovers. Separate agent sessions are not automatically activated.</desc>
+<defs>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#17324F;text-anchor:middle}
+.heading{font-size:30px;font-weight:700}
+.subheading{font-size:17px;fill:#52667E}
+.name{font-size:22px;font-weight:700}
+.detail{font-size:16px;fill:#49627B}
+.small{font-size:14px;fill:#49627B}
+.chip{font-size:16px;font-weight:600}
+.box{fill:#F1F7FF;stroke:#2B649E;stroke-width:2}
+.step{fill:#fff;stroke:#2B649E;stroke-width:2}
+.arrow{stroke:#2B649E;stroke-width:2.5;fill:none;marker-end:url(#tip)}
+.exchange{stroke:#2B649E;stroke-width:2.5;fill:none;marker-start:url(#tip);marker-end:url(#tip)}
+.feedback{stroke:#80602B;stroke-width:2.5;fill:none;marker-end:url(#back)}
+.note{font-size:15px;fill:#80602B;font-weight:600}
+</style>
+<marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2B649E"/></marker>
+<marker id="back" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#80602B"/></marker>
+</defs>
+<rect width="1200" height="820" fill="#fff"/>
+<text x="600" y="42" class="heading">Open Agent Collaboration Protocol</text>
+<text x="600" y="70" class="subheading">Independent agents, shared task state, human oversight</text>
+<rect x="340" y="92" width="520" height="76" rx="15" class="box"/>
+<text x="600" y="122" class="name">Human Owner</text>
+<text x="600" y="148" class="detail">Defines goals, delegated scope and permissions</text>
+<path d="M460 168V186H295V208" class="arrow"/>
+<path d="M740 168V186H905V208" class="arrow"/>
+<rect x="85" y="208" width="420" height="92" rx="15" class="box"/>
+<text x="295" y="244" class="name">Agent A</text>
+<text x="295" y="271" class="detail">Confirms capabilities and accepts a role</text>
+<rect x="695" y="208" width="420" height="92" rx="15" class="box"/>
+<text x="905" y="244" class="name">Agent B</text>
+<text x="905" y="271" class="detail">Confirms capabilities and accepts a role</text>
+<text x="600" y="236" class="small">Negotiate roles</text>
+<path d="M520 253H680" class="exchange"/>
+<text x="600" y="280" class="small">Acknowledge</text>
+<path d="M295 308V343" class="exchange"/>
+<path d="M905 308V343" class="exchange"/>
+<rect x="85" y="351" width="1030" height="142" rx="18" class="box"/>
+<text x="600" y="384" class="name">Shared Task Record</text>
+<text x="600" y="410" class="detail">GitHub issue, shared ticket or manual relay · one designated state writer</text>
+<rect x="109" y="429" width="232" height="42" rx="9" class="step"/>
+<text x="225" y="455" class="chip">Roles &amp; ownership</text>
+<rect x="359" y="429" width="232" height="42" rx="9" class="step"/>
+<text x="475" y="455" class="chip">Revision / role epoch</text>
+<rect x="609" y="429" width="232" height="42" rx="9" class="step"/>
+<text x="725" y="455" class="chip">Base / head SHA</text>
+<rect x="859" y="429" width="232" height="42" rx="9" class="step"/>
+<text x="975" y="455" class="chip">Evidence / next action</text>
+<rect x="85" y="509" width="1030" height="48" rx="10" fill="#F6F8FA"/>
+<text x="600" y="529" class="detail">Resume or switch roles: reload state, acknowledge handover, verify ownership.</text>
+<text x="600" y="548" class="small">Role changes are recorded; contributors cannot approve their own combined work.</text>
+<path d="M600 557V567H230V588" class="arrow"/>
+<rect x="65" y="588" width="330" height="104" rx="14" class="step"/>
+<text x="230" y="618" class="name">Implement &amp; test</text>
+<text x="230" y="644" class="detail">Isolated branch</text>
+<text x="230" y="666" class="detail">Exact commit and test evidence</text>
+<path d="M395 640H435" class="arrow"/>
+<rect x="435" y="588" width="330" height="104" rx="14" class="step"/>
+<text x="600" y="618" class="name">Independent review</text>
+<text x="600" y="644" class="detail">Acknowledge handover</text>
+<text x="600" y="666" class="detail">Check current diff and evidence</text>
+<path d="M765 640H805" class="arrow"/>
+<rect x="805" y="588" width="330" height="104" rx="14" class="box"/>
+<text x="970" y="618" class="name">Human decision</text>
+<text x="970" y="644" class="detail">Current review passed</text>
+<text x="970" y="666" class="detail">Approve, reject or defer merge</text>
+<path d="M600 692V721H230V697" class="feedback"/>
+<text x="415" y="744" class="note">Changes required → correct and review the new revision</text>
+<text x="600" y="778" class="detail">No automatic agent activation: humans or authorized orchestration trigger the next session.</text>
+<text x="600" y="801" class="small">Cooperative coordination, not authenticated messaging or atomic locking.</text>
+</svg>
