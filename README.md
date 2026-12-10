@@ -4,6 +4,12 @@
 
 OACP is a **portable instruction skill**, not a runtime, bot, or automation service. Agents can operate from separate conversations and tools, coordinated through a shared task record. GitHub Issues are the default communication channel; any mutually accessible system can be used.
 
+## How it works
+
+![Overview of the Open Agent Collaboration Protocol](assets/oacp-overview.svg)
+
+Agents negotiate responsibilities according to their confirmed capabilities, coordinate through a shared task record, hand off changes using exact commit revisions, and independently review implementations before the human owner makes the merge decision.
+
 ## Why
 
 Many multi-agent systems assume the same machine, terminal or model API. OACP is intended for agents that **do not share a runtime**. It makes handovers precise and review claims auditable, while keeping human oversight.
