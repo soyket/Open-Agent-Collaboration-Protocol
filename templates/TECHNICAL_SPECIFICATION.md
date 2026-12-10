@@ -1,5 +1,6 @@
 # Technical specification
 
+- Session ID / message ID / expected state revision / role epoch:
 - Task ID / issue:
 - Lead agent:
 - Base branch and pinned SHA:
