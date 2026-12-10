@@ -1,0 +1,3 @@
+interface:
+  display_name: "Open Agent Collaboration"
+  short_description: "Coordinate independent engineering agents with adaptive roles, handovers, and reviews"
