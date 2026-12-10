@@ -1,17 +1,15 @@
-# Agent handover
+# OACP handover
 
-- Task ID and shared channel:
-- From / role:
-- To / role:
-- Reason for handover or role switch:
-- Status:
-- Base branch and SHA:
-- Working branch and SHA:
-- What changed:
-- What remains:
-- Decisions and constraints:
-- Tests actually performed, status and evidence:
-- Known defects / blocked checks:
-- Any uncommitted work (do not claim it was transferred):
-- Exact next action:
-- Acknowledgement / human authorization if required:
+- Session ID / task URL:
+- Message ID / expected state revision / role epoch:
+- Sender / recipient / role:
+- Reason and status:
+- Base branch / exact SHA:
+- Implementation branch / exact SHA:
+- Changed areas / decisions:
+- Tests and evidence (PASS, FAIL, NOT RUN, BLOCKED, NOT APPLICABLE):
+- Remaining risks / findings / uncommitted work (explicitly unknown if unavailable):
+- One next action:
+- Required human decision, if any:
+
+Recipient responds with ACK_HANDOVER referencing this message ID and whether the next action is feasible. Receipt does not mean the work or review is complete. State writer records the accepted transition.
