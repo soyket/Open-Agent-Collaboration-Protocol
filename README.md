@@ -6,7 +6,7 @@ OACP is a **portable instruction skill**, not a runtime, bot, or automation serv
 
 ## How it works
 
-![Overview of the Open Agent Collaboration Protocol](assets/oacp-overview.svg)
+![Open Agent Collaboration Protocol v0.2 workflow](assets/oacp-overview-v0.2.svg)
 
 Agents negotiate responsibilities according to their confirmed capabilities, coordinate through a shared task record, hand off changes using exact commit revisions, and independently review implementations before the human owner makes the merge decision.
 
